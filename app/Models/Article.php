@@ -6,15 +6,28 @@ use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
-    protected $fillable = ['user_id', 'category_id', 'title', 'slug', 'content', 'image'];
+    protected $fillable = [
+        'title',
+        'slug',
+        'content',
+        'image',
+        'category_id',
+        'user_id'
+    ];
 
-    // Relasi Many-to-One ke model Category
+    // Relasi ke Category
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Relasi Many-to-One ke model User
+    // Relasi Many-to-Many ke Tag
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
+    // Relasi ke User/Penulis
     public function user()
     {
         return $this->belongsTo(User::class);
